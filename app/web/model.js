@@ -476,10 +476,12 @@ function tokensLabel(n) {
 export const followUps = (messages) => (messages ?? []).filter((m) => m?.role === 'user').map((m) => String(m.content ?? '').split(/Attached (?:image|file): /)[0].trim()).slice(1).filter(Boolean)
 
 // Web addresses in a goal, short enough to read past: "repo#12" for a GitHub pull request or issue, else the host.
-export const shortLinks = (text) => String(text ?? '').replace(/https?:\/\/[^\s<>)\]]+/g, (url) => {
-  const [, end = ''] = url.match(/([.,;:!?]+)$/) ?? []
+export const shortLinks = (text) => String(text ?? '').replace(/https?:\/\/[^\s<>)\]]+/g, (all) => {
+  let end = all.length
+  while ('.,;:!?'.includes(all[end - 1])) end--
+  const url = all.slice(0, end)
   const on = url.match(/^https?:\/\/github\.com\/[^/]+\/([^/]+)\/(?:pull|issues)\/(\d+)/)
-  return (on ? `${on[1]}#${on[2]}` : url.replace(/^https?:\/\/(?:www\.)?/, '').split(/[/?#]/)[0].replace(/[.,;:!?]+$/, '')) + end
+  return (on ? `${on[1]}#${on[2]}` : url.replace(/^https?:\/\/(?:www\.)?/, '').split(/[/?#]/)[0]) + all.slice(end)
 })
 
 /** @param {*} goal @param {string | null} [taskState] @param {*} [asks] @param {string} [failure] @param {string} [asked] */
