@@ -10,7 +10,7 @@ The launcher prints a one-time link, `http://127.0.0.1:<port>/index.html#<token>
 
 ### Project directory argument
 
-The launcher uses the working directory as the project root unless you pass one optional `[dir]`. A path-like word (starting with `.` or `~`, or containing `/` or `\`) or an existing directory name dispatches to `start` (`bin/subcommands.ts`); a bare unknown word is rejected as `unknown command` (exit 2). A second word is an error (`unexpected argument`, exit 2), and so is a path that is not a folder (`not a project folder`, exit 2). `cd <project>` first, or pass the folder.
+The launcher uses the working directory as the project root unless you pass one optional `[dir]`. A path-like word (starting with `.` or `~`, or containing `/` or `\`) or an existing directory name that is not a built-in command dispatches to `start` (`bin/subcommands.ts`); a bare unknown word is rejected as `unknown command` (exit 2). `flisk-code doctor` runs the doctor command even when a folder named `doctor` exists, while `flisk-code ./doctor` opens that folder as the project. A second word is an error (`unexpected argument`, exit 2), and so is a path that is not a folder (`not a project folder`, exit 2). `cd <project>` first, or pass the folder.
 
 ### Smoke script
 
